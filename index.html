@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="IMG_20261204_004609_408.jpg">
+    <title>Meow VPN</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 32px 20px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 0.5px;
+        }
+        .header p {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+        .cat-logo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #38bdf8;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+            margin-bottom: 16px;
+        }
+        .power-btn {
+            width: 100%;
+            max-width: 300px;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #0f172a;
+            background: #38bdf8;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+            margin-bottom: 12px;
+        }
+        .power-btn:active {
+            transform: scale(0.97);
+        }
+        .copy-btn {
+            width: 100%;
+            max-width: 300px;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #f8fafc;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            cursor: pointer;
+        }
+        .status {
+            margin-top: 14px;
+            font-size: 13px;
+            color: #4ade80;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="IMG_20261204_004609_408.jpg" alt="Meow VPN" class="cat-logo">
+        <h1>Meow VPN</h1>
+        <p>Личный быстрый туннель</p>
+    </div>
+
+    <div style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+        <button class="power-btn" onclick="startVpn()">⚡ Подключить Meow VPN</button>
+        <button class="copy-btn" onclick="copySub()">📋 Скопировать ключ подписки</button>
+        <div class="status" id="statusText">● Серверы готовы к работе</div>
+    </div>
+
+    <div style="font-size: 12px; color: #64748b;">Meow VPN • Hiddify Core</div>
+
+    <script>
+        const subUrl = "https://githubusercontent.com";
+
+        function startVpn() {
+            document.getElementById('statusText').innerText = "⏳ Запуск ядра Hiddify...";
+            window.location.href = "hiddify://import/" + encodeURIComponent(subUrl) + "#Meow%20VPN";
+        }
+
+        function copySub() {
+            navigator.clipboard.writeText(subUrl).then(() => {
+                const st = document.getElementById('statusText');
+                st.innerText = "✔ Ссылка скопирована! Вставь в Hiddify";
+                st.style.color = "#38bdf8";
+            });
+        }
+    </script>
+
+</body>
+</html>
